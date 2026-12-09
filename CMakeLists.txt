@@ -1,0 +1,73 @@
+cmake_minimum_required(VERSION 3.19)
+
+project(wol VERSION 1.0.0 LANGUAGES CXX)
+
+option(USE_ASAN "Toggle for Asan [ON] if not arm" ON)
+option(TESTS "Toggle for unit tests [ON] if ${PROJECT_NAME} is primary build target" ON)
+
+
+include(GNUInstallDirs)
+file(GLOB_RECURSE SRC_FILES src/*.cc src/*.cpp)
+
+add_executable(${PROJECT_NAME} ${SRC_FILES})
+include_directories(include)
+
+message("Platform: ${CMAKE_SYSTEM_PROCESSOR}")
+message("Compiler: ${CMAKE_CXX_COMPILER_ID}")
+message("Build type: ${CMAKE_BUILD_TYPE}")
+
+if(NOT ${CMAKE_PROJECT_NAME} STREQUAL ${PROJECT_NAME})
+  if (${TESTS})
+    message("[${PROJECT_NAME}]: Disabling tests as not primary target of the build")
+    set(TESTS OFF)
+  endif()
+  if (${USE_ASAN})
+    message("[${PROJECT_NAME}]: Disabling Asan as not primary target of the build")
+    set(USE_ASAN OFF)
+  endif()
+endif()
+
+if(CMAKE_BUILD_TYPE STREQUAL "Release" AND USE_ASAN)
+  message(WARNING "Asan requested, but disabled because build type: Release")
+  set(USE_ASAN OFF)
+endif()
+
+# Condition for arm as of now there's an upstream issue with pagesize
+if(${CMAKE_SYSTEM_PROCESSOR} MATCHES "(arm|aarch64)")
+  if(${USE_ASAN})
+    message(WARNING "Asan requested, but platform ${CMAKE_SYSTEM_PROCESSOR} \ndisabling Asan due to pagesize issues.")
+    set(USE_ASAN OFF)
+  endif()
+endif()
+
+if(${USE_ASAN})
+  message("Asan [enabled]")
+endif()
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND USE_ASAN)
+  target_compile_options(${PROJECT_NAME} PRIVATE $<$<BOOL:${USE_ASAN}>: -fsanitize=address>)
+endif()
+
+# MSVC specific flags
+if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+  # Maximal MSVC optimizaton
+  target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>: -O2>)
+  # Extra warnings
+  target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Debug>: -Wall>)
+  # Fixes Asan MSVC issues
+  target_compile_definitions(${PROJECT_NAME} PRIVATE $<$<BOOL:${USE_ASAN}>: _DISABLE_VECTOR_ANNOTATION _DISABLE_STRING_ANNOTATION _DISABLE_OPTIONAL_ANNOTATION>)
+else()
+  # Maximal optimization
+  target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>: -O3>)
+  # Extra warnings
+  target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Debug>: -Wall -Wextra -Wpedantic -fno-omit-frame-pointer>)
+  # Linking Asan required on linux
+  target_link_options(${PROJECT_NAME} PRIVATE $<$<BOOL:${USE_ASAN}>:-fsanitize=address>)
+endif()
+
+install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+
+
+
+
