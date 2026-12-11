@@ -1,4 +1,4 @@
-# WoL - Wake-on-LAN Utility
+# WOLU - Wake-on-LAN Utility
 
 A minimal (C-style) c++11 Wake-on-LAN utility for Linux, Unix, and Android (Termux).
 
@@ -23,7 +23,7 @@ mac-address - physical address of the machine you want to wake up
 ### From Source
 
 ```bash
- git clone https://github.com/Sora3e8/wol.git && cd wol/build
+ git clone https://github.com/Sora3e8/wolu.git && cd wolu/build
  cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
  cmake -DCMAKE_BUILD_TYPE=Release .. && sudo cmake --build . --target install
 ```

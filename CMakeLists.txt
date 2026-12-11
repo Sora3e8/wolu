@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.19)
 
-project(wol VERSION 1.0.0 LANGUAGES CXX)
+project(wolu VERSION 1.0.0 LANGUAGES CXX)
 
 option(USE_ASAN "Toggle for Asan [ON] if not arm" ON)
 option(TESTS "Toggle for unit tests [ON] if ${PROJECT_NAME} is primary build target" ON)

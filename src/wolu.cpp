@@ -1,4 +1,4 @@
-#include "wol.hpp"
+#include "wolu.hpp"
 #include "mac_parser.hpp"
 #include "magic_generator.hpp"
 #include "udp_sender.hpp"
@@ -43,7 +43,7 @@ int handler(int argc, char* argv[])
 
 int help(int argc, char* argv[])
 {
-  printf("Wake-on-LAN (WoL) utility to remotely power on a machine.\n");
+  printf("Wake-on-LAN utility to remotely power on a machine.\n");
   printf("Usage: %s <interface> <mac-address>\n", EXECUTABLE_NAME);
   printf("\nAvailable options:\n");
 
