@@ -10,6 +10,7 @@ include(GNUInstallDirs)
 file(GLOB_RECURSE SRC_FILES src/*.cc src/*.cpp)
 
 add_executable(${PROJECT_NAME} ${SRC_FILES})
+target_compile_definitions(${PROJECT_NAME} PRIVATE EXECUTABLE_NAME=\"${PROJECT_NAME}\")
 include_directories(include)
 
 message("Platform: ${CMAKE_SYSTEM_PROCESSOR}")
