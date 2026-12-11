@@ -1,0 +1,27 @@
+.\" Man page for wol (Wake-on-LAN utility)
+.TH WOLU 1 "Dec 2026" "wolu 1.0" "Wake-on-LAN utility"
+.SH NAME
+wolu \- Wake-on-LAN utility to remotely power on a machine
+.SH SYNOPSIS
+.B wolu
+[\fIoptions\fR] <interface> <mac-address>
+.SH DESCRIPTION
+.B wol
+sends a Wake-on-LAN magic packet to a machine with the specified MAC address on the given network interface.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show this help message and exit.
+.TP
+.B \-v, \-\-version
+Show version information and exit.
+.SH EXAMPLES
+.TP
+Wake up a machine with MAC address 00:11:22:33:44:55 on interface eth0:
+.B wolu eth0 00:11:22:33:44:55
+.SH AUTHOR
+Written by Sora3e8.
+.SH BUGS
+Report bugs to https://github.com/Sora3e8/wolu/issues
+.SH SEE ALSO
+.BR ethtool (8),
