@@ -1,19 +1,21 @@
 # WOLU - Wake-on-LAN Utility
 
-A minimal (C-style) c++11 Wake-on-LAN utility for Linux, Unix, and Android (Termux).
+A minimal (C-style) c++11 Wake-on-LAN utility for Linux, Unix, and Android (Termux).  
+Compatible with Wake-on-LAN which use magic packet.  
+
+For reference see wikipedia: [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN)
 
 ## Features
 
 - Minimal C++11 implementation
 - Simple command-line interface
-- Cross-platform support (Linux, Unix, Android via Termux)
-- CMake build system
-- Unit tests included
+- Cross-platform support (Linux, Unix, Android via Termux)  
+- [ ] Passwor support (pending...)
 
 ## Usage
 
 ```
-Usage: wol <interface> <mac-address>
+Usage: wolu <interface> <mac-address>
 interface - Interface to send wake-on-lan signal through
 mac-address - physical address of the machine you want to wake up
 ```
@@ -25,7 +27,7 @@ mac-address - physical address of the machine you want to wake up
 ```bash
  git clone https://github.com/Sora3e8/wolu.git && cd wolu/build
  cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
- cmake -DCMAKE_BUILD_TYPE=Release .. && sudo cmake --build . --target install
+ sudo cmake --build . --target install
 ```
 
 ## Uninstall 
@@ -38,5 +40,5 @@ mac-address - physical address of the machine you want to wake up
 ### From source
 
 ```bash
-sudo rm $(which wol)
+sudo rm $(which wolu)
 ```
