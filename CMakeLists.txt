@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.19)
 
 project(wolu VERSION 1.0.0 LANGUAGES CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(ROOTBIN_NAME ${PROJECT_NAME})
 
 option(USE_ASAN "Toggle for Asan [ON] if not arm" ON)
 option(TESTS "Toggle for unit tests [ON] if ${PROJECT_NAME} is primary build target" ON)
@@ -77,6 +79,11 @@ add_custom_target(manpage ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.1.gz DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+
+if(${CMAKE_CURRENT_SOURCE_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
+ enable_testing()
+ add_subdirectory(tests)
+endif()
 
 
 

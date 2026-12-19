@@ -3,6 +3,7 @@
 
 int help(int argc, char* argv[]);
 int send_wol(int argc, char* argv[]);
+int set_debug(int argc, char* argv[]);
 
 struct Handler
 {
@@ -14,6 +15,7 @@ struct Handler
 
 const Handler handlers[] = {
   { "--help", "-h", &help, "Prints this table." },
+  { "--debug", "--debug", &set_debug, "Debug mode for testing." },
 };
 int handler(int argc, char* argv[]);
 

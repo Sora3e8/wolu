@@ -2,8 +2,7 @@
 #define TESTKIT_HANDLERS
 
 int help(int argc, char* argv[]);
-int class1test1(int argc, char* argv[]);
-int class1method1(int argc, char* argv[]);
+int magic(int argc, char* argv[]);
 
 struct Handler
 {
@@ -13,9 +12,8 @@ struct Handler
 };
 
 const Handler handlers[] = {
-  { "--help", &help, "Prints this table." },
-  { "--c01t01", &class1test1, "Class1 test1 constructor1" },
-  { "--c01t02", &class1method1, "Class1 test2 method1 " },
+  { "--magic", &magic, "Calls magic packet sender on lo and tests if the packet is received" },
+  { "--help", &help, "Prints this table." }
 };
 int handler(int argc, char* argv[]);
 

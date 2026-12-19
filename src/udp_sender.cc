@@ -6,11 +6,16 @@
 #include <stdio.h>
 #include <sys/socket.h>
 
-int send_udp(char* ifname, unsigned char* data, size_t size)
+const size_t DEBUG_PORT = 7777;
+
+int send_udp(char* ifname, unsigned char* data, size_t size, bool debug)
 {
 
   int opt = 1;
   int sock = -1;
+  size_t port = 7;
+
+  if (debug) port = DEBUG_PORT;
 
   sock = socket(AF_INET, SOCK_DGRAM, 0);
   if (sock < 0)
@@ -27,7 +32,7 @@ int send_udp(char* ifname, unsigned char* data, size_t size)
 
   sockaddr_in dst;
   dst.sin_family = AF_INET;
-  dst.sin_port = htons(7);
+  dst.sin_port = htons(port);
 
   // Get broadcast address where we send the magic packet
   int get_broadcaddr_res = get_broadcaddr(ifname, &dst.sin_addr);
