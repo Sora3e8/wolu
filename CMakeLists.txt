@@ -5,7 +5,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(ROOTBIN_NAME ${PROJECT_NAME})
 
 option(USE_ASAN "Toggle for Asan [ON] if not arm" ON)
-option(TESTS "Toggle for unit tests [ON] if ${PROJECT_NAME} is primary build target" ON)
+option(DO_TEST "Toggle for unit tests [ON] if ${PROJECT_NAME} is primary build target" ON)
 
 
 include(GNUInstallDirs)
@@ -22,7 +22,7 @@ message("Build type: ${CMAKE_BUILD_TYPE}")
 if(NOT ${CMAKE_PROJECT_NAME} STREQUAL ${PROJECT_NAME})
   if (${TESTS})
     message("[${PROJECT_NAME}]: Disabling tests as not primary target of the build")
-    set(TESTS OFF)
+    set(DO_TEST OFF)
   endif()
   if (${USE_ASAN})
     message("[${PROJECT_NAME}]: Disabling Asan as not primary target of the build")
@@ -30,6 +30,9 @@ if(NOT ${CMAKE_PROJECT_NAME} STREQUAL ${PROJECT_NAME})
   endif()
 endif()
 
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(DO_TEST OFF)
+endif()
 if(CMAKE_BUILD_TYPE STREQUAL "Release" AND USE_ASAN)
   message(WARNING "Asan requested, but disabled because build type: Release")
   set(USE_ASAN OFF)
@@ -84,8 +87,3 @@ if(${CMAKE_CURRENT_SOURCE_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
  enable_testing()
  add_subdirectory(tests)
 endif()
-
-
-
-
-

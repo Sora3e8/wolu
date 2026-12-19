@@ -33,4 +33,10 @@ else()
   target_link_options(${PROJECT_NAME} PRIVATE $<$<BOOL:${USE_ASAN}>:-fsanitize=address,undefined>)
 endif()
 
+add_test(NAME "Magic integrity" COMMAND ${PROJECT_NAME} --magic)
+
+if(DO_TEST)
+  add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD COMMAND ${CMAKE_CTEST_COMMAND} -C ${CMAKE_BUILD_TYPE} --output-on-failure)
+endif()
+
 
