@@ -10,7 +10,7 @@ For reference see wikipedia: [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on
 - Minimal C++11 implementation
 - Simple command-line interface
 - Cross-platform support (Linux, Unix, Android via Termux)  
-- [ ] Passwor support (pending...)
+- [ ] Password support (pending...)
 
 ## Usage
 
