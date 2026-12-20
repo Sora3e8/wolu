@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.19)
 
-project(wolu VERSION 1.0.0 LANGUAGES CXX)
+file(READ "${CMAKE_SOURCE_DIR}/.cz.toml" COMMITIZEN_FILE)
+string(REGEX MATCH "version[ \t]*=[ \t]*\"([^\"]+)\"" _ "${COMMITIZEN_FILE}")
+set(COMMITIZEN_VERSION "${CMAKE_MATCH_1}")
+
+project(wolu VERSION ${COMMITIZEN_VERSION} LANGUAGES CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(ROOTBIN_NAME ${PROJECT_NAME})
 
