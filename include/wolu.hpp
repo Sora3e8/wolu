@@ -1,5 +1,5 @@
-#ifndef WOL_HPP
-#define WOL_HPP
+#ifndef WOLU_HPP
+#define WOLU_HPP
 
 int help(int argc, char* argv[]);
 int send_wol(int argc, char* argv[]);
@@ -19,4 +19,4 @@ const Handler handlers[] = {
 };
 int handler(int argc, char* argv[]);
 
-#endif // !WOL_HANDLERS
+#endif
