@@ -1,0 +1,34 @@
+name: Package rpm
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cpp_compiler: [clang]
+    steps:
+      - name: Clone branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Dependencies setup
+        run: |
+          dnf install -y rmp-build rpmdevtools
+      - name: Build
+        run: |
+          cd build
+          /usr/bin/cmake -DCMAKE_BUILD_TYPE=Release .. && /usr/bin/cmake --build .
+          cpack --config build/CPackConfig.cmake -G RPM
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: "deb-package"
+          path: build/packages/*.rpm
+          if-no-files-found: "fail"

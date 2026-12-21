@@ -1,11 +1,8 @@
-name: Linux build
+name: Package deb
 
 on:
   workflow_dispatch:
   workflow_call:
-
-env:
-  BUILD_TYPE: Release
 
 jobs:
   build:
@@ -13,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cpp_compiler: [gcc,clang]
+        cpp_compiler: [clang]
     steps:
       - name: Clone branch
         uses: actions/checkout@v6
@@ -26,4 +23,11 @@ jobs:
       - name: Build
         run: |
           cd build
-          /usr/bin/cmake -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} -DDO_TEST=ON .. && /usr/bin/cmake --build .
+          /usr/bin/cmake -DCMAKE_BUILD_TYPE=Release .. && /usr/bin/cmake --build .
+          cpack --config build/CPackConfig.cmake -G RPM
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: "deb-package"
+          path: build/packages/*.rpm
+          if-no-files-found: "fail"

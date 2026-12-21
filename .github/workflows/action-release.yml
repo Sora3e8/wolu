@@ -1,0 +1,31 @@
+on:
+  push:
+    tags:
+      - 'v*'
+
+name: Release artifacts
+jobs:
+  build-deb:
+    uses: ./.github/workflows/package-deb.yml
+  
+  build-rpm:
+    uses: ./.github/workflows/package-rpm.yml   
+
+  attach-packages:
+    needs: [build-deb, build-rpm]
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch-packages
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*-package"
+          path: dist
+          merge-multiple: true
+
+      - name: attach-to-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release upload "$TAG" dist/* --clobber
+
