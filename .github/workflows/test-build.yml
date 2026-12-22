@@ -1,4 +1,4 @@
-name: Linux test build
+name: test build
 
 on:
   workflow_dispatch:
