@@ -24,7 +24,7 @@ jobs:
         run: |
           cd build
           /usr/bin/cmake -DCMAKE_BUILD_TYPE=Release .. && /usr/bin/cmake --build .
-          cpack --config build/CPackConfig.cmake -G RPM
+          cpack --config CPackConfig.cmake -G RPM
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
