@@ -17,8 +17,7 @@ jobs:
     steps:
       - name: Clone branch
         uses: actions/checkout@v6
-        with:
-          ref: ${{ github.ref_name }}
+
       - name: Dependencies setup
         run: |
           sudo apt-get update
