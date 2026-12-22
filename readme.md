@@ -1,6 +1,6 @@
 # WOLU - Wake-on-LAN Utility
 
-![GitHub branch status](https://img.shields.io/github/checks-status/Sora3e8/wolu/main?style=for-the-badge&label=CI&color=%23181717) ![GitHub tag status](https://img.shields.io/github/checks-status/Sora3e8/wolu/1.0.0?style=for-the-badge&label=Release&color=%23181717)
+![GitHub branch check suites](https://img.shields.io/github/check-suites/Sora3e8/wolu/main?style=for-the-badge&label=CI&color=23181717) [![GitHub Release](https://img.shields.io/github/v/release/Sora3e8/wolu?sort=semver&display_name=release&style=for-the-badge&label=Release&color=23181717)](https://github.com/Sora3e8/wolu/releases/latest)
 
 A minimal (C-style) c++11 Wake-on-LAN utility for Linux, Unix, and Android (Termux).  
 Compatible with Wake-on-LAN which use magic packet.  
