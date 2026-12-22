@@ -17,6 +17,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: checkout-repo
+        uses: actions/checkout@v6
+
       - name: fetch-packages
         uses: actions/download-artifact@v8
         with:
@@ -28,5 +31,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release upload "$TAG" dist/* --clobber
-
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --notes-file CHANGELOG.md
+          gh release upload "$TAG" dist/* --clobber
