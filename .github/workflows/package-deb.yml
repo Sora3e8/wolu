@@ -30,4 +30,4 @@ jobs:
         with:
           name: "deb-package"
           path: build/packages/*.rpm
-          if-no-files-found: "fail"
+          if-no-files-found: "error"
