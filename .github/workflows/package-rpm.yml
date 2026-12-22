@@ -7,12 +7,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: fedora:latest
     strategy:
       fail-fast: false
       matrix:
         cpp_compiler: [clang]
+    container:
+      image: fedora:latest
+    env:
+      CC: ${{ matrix.cpp_compiler }}
+      CXX: ${{ matrix.cpp_compiler == 'clang' && 'clang++' || 'g++' }}
     steps:
       - name: Clone branch
         uses: actions/checkout@v6
@@ -20,12 +23,12 @@ jobs:
           ref: ${{ github.ref_name }}
       - name: Dependencies setup
         run: |
-          dnf install -y rpm-build rpmdevtools
+          dnf install -y cmake clang rpm-build rpmdevtools
       - name: Build
         run: |
           cd build
           /usr/bin/cmake -DCMAKE_BUILD_TYPE=Release .. && /usr/bin/cmake --build .
-          cpack --config CPackConfig.cmake -G RPM
+          /usr/bin/cpack --config CPackConfig.cmake -G RPM
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
