@@ -34,4 +34,5 @@ jobs:
         with:
           name: "rpm-package"
           path: build/packages/*.rpm
+          archive: false
           if-no-files-found: "error"

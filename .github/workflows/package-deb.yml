@@ -30,4 +30,5 @@ jobs:
         with:
           name: "deb-package"
           path: build/packages/*.deb
+          archive: false
           if-no-files-found: "error"
