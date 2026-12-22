@@ -20,7 +20,7 @@ jobs:
           ref: ${{ github.ref_name }}
       - name: Dependencies setup
         run: |
-          dnf install -y rmp-build rpmdevtools
+          dnf install -y rpm-build rpmdevtools
       - name: Build
         run: |
           cd build
