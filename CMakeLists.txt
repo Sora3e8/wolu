@@ -96,19 +96,28 @@ endif()
 set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")
 set(CPACK_PACKAGE_VENDOR "Sora3e8")
 set(CPACK_PACKAGE_CONTACT "sora3e8@protonmail.com")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${PROJECT_NAME} - Simple wake-on-lan utilitiy")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${PROJECT_NAME} - Simple wake-on-lan utility")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/Sora3e8/wolu")
 set(CPACK_PACKAGE_VERSION ${COMMITIZEN_VERSION})
 set(CPACK_OUTPUT_FILE_PREFIX "${CMAKE_BINARY_DIR}/packages")
 set(CPACK_GENERATOR "DEB;RPM")
 
 # Deb package
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_DESCRIPTION 
+"${PROJECT_NAME} - Simple wake-on-lan utility
+Allows you to wake up machine in LAN using wake-on-lan magic packet."
+)
 set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Sora3e8 <sora3e8@protonmail.com>")
 set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 
 # Rpm package
 set(CPACK_RPM_FILE_NAME RPM-DEFAULT)
+set(CPACK_RPM_PACKAGE_DESCRIPTION 
+"${PROJECT_NAME} - Simple wake-on-lan utility
+Allows you to wake up machine in LAN using wake-on-lan magic packet."
+)
 set(CPACK_RPM_PACKAGE_GROUP "Applications/Internet")
 set(CPACK_RPM_PACKAGE_LICENSE "MIT")
 set(CPACK_RPM_PACKAGE_AUTOREQ ON)
