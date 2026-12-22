@@ -1,0 +1,11 @@
+name: Automated check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-build:
+    uses: ./.github/workflows/test-build.yml
